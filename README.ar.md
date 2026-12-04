@@ -2,7 +2,7 @@
 
 **العربية** | [English](README.md)
 
-**الإصدار: 0.19.1-beta**
+**الإصدار: 0.21.0-beta**
 
 برنامج مكتبي متكامل يعمل بدون إنترنت: معالج كلمات وجداول بيانات ومحرر عروض ومحرر PDF، مع دعم كامل للعربية من اليمين لليسار، والتعرف الضوئي على النص (عربي + إنجليزي). يأتي كملف HTML واحد أو كبرنامج EXE محمول لويندوز (Electron). بدون حساب وبدون اتصال. مجاني ومفتوح المصدر (رخصة MIT).
 
@@ -10,21 +10,25 @@
 
 | Word | Excel |
 |---|---|
-| ![قوالب Word](docs/word-1-templates.png) مكتبة القوالب | ![قوالب Excel](docs/excel-1-templates.png) مكتبة القوالب |
-| ![تقرير](docs/word-2-arabic-report.png) قالب تقرير بالعربية | ![ميزانية](docs/excel-2-budget.png) ميزانية شهرية بالمعادلات |
-| ![docx](docs/word-3-docx-header-footer.png) ملف docx مع رأس وتذييل | ![xlsx](docs/excel-3-xlsx-file.png) فتح ملف xlsx |
+| ![قوالب Word](docs/screenshots/word-1-templates.png) مكتبة القوالب | ![قوالب Excel](docs/screenshots/excel-1-templates.png) مكتبة القوالب |
+| ![تقرير](docs/screenshots/word-2-arabic-report.png) قالب تقرير بالعربية | ![ميزانية](docs/screenshots/excel-2-budget.png) ميزانية شهرية بالمعادلات |
+| ![ترقيم](docs/screenshots/word-4-pagination-shapes.png) صفحات حقيقية، حدود، علامة مائية، رأس وتذييل، شكل | ![أشكال](docs/screenshots/word-5-shapes-dialog.png) نافذة الأشكال |
+| ![docx](docs/screenshots/word-3-docx-header-footer.png) ملف docx مع رأس وتذييل | ![xlsx](docs/screenshots/excel-3-xlsx-file.png) فتح ملف xlsx |
 
 | PowerPoint | PDF |
 |---|---|
-| ![قوالب العروض](docs/powerpoint-1-templates.png) مكتبة القوالب | ![فتح PDF](docs/pdf-1-open.png) فتح ملف PDF |
-| ![عرض](docs/powerpoint-2-template-deck.png) عرض من قالب | ![نموذج PDF](docs/pdf-2-arabic-form.png) حقول نموذج بحروف عربية متصلة |
-| ![رسم بياني](docs/powerpoint-3-native-chart.png) رسم بياني حقيقي قابل للتعديل | |
+| ![قوالب العروض](docs/screenshots/powerpoint-1-templates.png) مكتبة القوالب | ![فتح PDF](docs/screenshots/pdf-1-open.png) فتح ملف PDF |
+| ![عرض](docs/screenshots/powerpoint-2-template-deck.png) عرض من قالب | ![نموذج PDF](docs/screenshots/pdf-2-arabic-form.png) حقول نموذج بحروف عربية متصلة |
+| ![رسم بياني](docs/screenshots/powerpoint-3-native-chart.png) رسم بياني حقيقي قابل للتعديل | ![OCR](docs/screenshots/pdf-3-ocr.png) التعرف الضوئي عربي + إنجليزي بطبقة نص قابلة للبحث |
+
+المزيد: [الوضع الداكن](docs/screenshots/extra-dark-mode.png)، [Excel على الهاتف](docs/screenshots/extra-phone-excel.png)، [PowerPoint على الهاتف](docs/screenshots/extra-phone-powerpoint.png)، [فتح أي ملف](docs/screenshots/extra-open-any-pdf.png)، [تحويل PDF إلى Word](docs/screenshots/extra-pdf-to-word.png)، [PowerPoint إلى PDF](docs/screenshots/extra-print-powerpoint-pdf.png).
 
 ## المزايا
-- **Word:** يفتح ويحفظ docx. نص من اليمين لليسار، جداول، قوائم حقيقية، أنماط العناوين، روابط، صور، رأس وتذييل وترقيم الصفحات، أعمدة، تعليقات، تتبع التغييرات، حواشي سفلية حقيقية، فهرس محتويات، فواصل صفحات، معاينة الطباعة، حفظ تلقائي واسترجاع.
+- **Word:** يفتح ويحفظ docx. نص من اليمين لليسار، جداول، قوائم حقيقية، أنماط العناوين، روابط، صور، رأس وتذييل وترقيم الصفحات، أعمدة، تعليقات، تتبع التغييرات، حواشي سفلية حقيقية، فهرس محتويات، فواصل صفحات، ترقيم صفحات حقيقي على الشاشة (صفحات بيضاء منفصلة)، علامة مائية وحدود ولون للصفحة، إدراج أشكال، معاينة الطباعة، حفظ تلقائي واسترجاع.
 - **Excel:** محرك معادلات (نحو 90 دالة منها TEXT)، قراءة وكتابة xlsx مع التنسيق، تراجع وإعادة، تجميد الصفوف، فرز، دمج، تنسيقات الأرقام، تنسيق شرطي، التحقق من البيانات، تصفية، تعبئة تلقائية، رسوم بيانية داخل xlsx، جدول محوري يتحدّث (قيم وليس PivotTable أصلي).
 - **PowerPoint:** فتح وتعديل وحفظ pptx. أشكال، صور، جداول، تنسيق كل كلمة، ملاحظات، حركات دخول، انتقالات، سمات، عرض المقدّم، رسوم بيانية حقيقية قابلة للتعديل (أعمدة، خطي، دائري).
 - **PDF:** عرض، تعديل النص (تغطية وإعادة كتابة)، تعليقات، توقيع بصورة، أدوات الصفحات، دمج وتقسيم، علامة مائية، نماذج بحروف عربية متصلة، حجب نهائي، ضغط، ملفات محمية بكلمة سر (يكتبها المستخدم)، التعرف الضوئي عربي + إنجليزي مع طبقة نص قابلة للبحث.
+- **برنامج واحد لكل الملفات:** زر «فتح أي ملف» في الشريط العلوي والسحب والإفلات يفتحان docx وodt وtxt وhtml وxlsx وxls وcsv وods وpptx وpdf في الوحدة المناسبة. تحويل PDF إلى نص Word قابل للتعديل. الطباعة أو الحفظ كـ PDF من Word وExcel وPowerPoint.
 - **المكتبات (بدون إنترنت):** 10 قوالب Word و6 قوالب Excel و4 قوالب PowerPoint (عربي ولاتيني)، رموز، 20 أيقونة، ألوان للرسوم، 8 خطوط مدمجة.
 - **ميزات حديثة:** لوحة أوامر Ctrl+K، الوضع الداكن، واجهة مناسبة للمس على الهاتف واللوحي.
 
@@ -50,6 +54,7 @@ npm run dist        # ملف EXE محمول في dist-electron/ (على ويند
 ## حدود صادقة
 - ليس نسخة طبق الأصل من Microsoft Office. اختُبر بـ LibreOffice وpython-docx وopenpyxl وpython-pptx وكروم بدون واجهة، ولم يُختبر في Word أو Excel أو PowerPoint حقيقي ولا على ويندوز أو أندرويد حقيقي.
 - لا كسر لكلمات السر ولا التفاف عليها. ملفات PDF المشفّرة تُفتح فقط بكلمة السر التي يكتبها المستخدم. قيود كلمة سر المالك غير مدعومة.
+- ملفات doc وppt وrtf القديمة غير مدعومة (احفظها بصيغة docx أو pptx أولا). تحويل PDF إلى Word يشمل النص فقط (بدون جداول أو صور).
 - Word: وفاء أساسي للملفات. لا ترقيم صفحات حقيقي على الشاشة (خطوط إرشاد فقط). أرقام صفحات الفهرس تقريبية حتى يحدّث Word الحقل.
 - Excel: الجدول المحوري ورقة قيم تتحدّث داخل مكتبي وليس PivotTable أصليا. لا كائنات رسوم أصلية داخل xlsx.
 - PowerPoint: تُعدَّل الرسوم البيانية في PowerPoint (أعد إدراجها في مكتبي). لا تعديل لقوالب الشرائح الرئيسية. لا رسوم مركّبة أو ثلاثية الأبعاد.
@@ -58,7 +63,10 @@ npm run dist        # ملف EXE محمول في dist-electron/ (على ويند
 - ملف EXE غير موقّع، فقد يحذّر SmartScreen.
 
 ## الاختبارات
-ملفات `tests/*.mjs` سكربتات Puppeteer تعمل على `dist/maktabi.html` (تحتاج Chrome، عدّل `executablePath`). الملفات التجريبية في `tests/fixtures`.
+ملفات `tests/*.mjs` سكربتات Puppeteer (نحو 40: Word وExcel وPowerPoint وPDF وOCR والجدول المحوري والوضع الداكن واللمس والمكتبات). شغّل `bash tests/run-all.sh` بعد `npm run build:web` (يحتاج Chrome، حدّد `CHROME` إن لم يكن `/usr/bin/google-chrome`). الملفات التجريبية في `tests/fx`. السكربت `tests/screenshots.mjs` يعيد توليد `docs/screenshots`. راجع [CHANGELOG.md](CHANGELOG.md).
 
 ## الرخصة
 MIT لكود مكتبي. راجع `LICENSE` و`NOTICE.md` للمكتبات الخارجية والخطوط ورخصها.
+
+
+**حدود الإصدار 0.21:** الفقرة الطويلة جداً لا تُقسم بين صفحتين؛ العلامة المائية ولون الصفحة لا يُحفظان في docx (حدود الصفحة تُحفظ)؛ مع عمودين أو أكثر تُرسم أدلة الصفحات فقط.

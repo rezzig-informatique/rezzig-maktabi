@@ -1,7 +1,7 @@
 {
   "name": "maktabi",
   "productName": "Maktabi",
-  "version": "0.19.1-beta",
+  "version": "0.21.0-beta",
   "description": "Maktabi (\u0645\u0643\u062a\u0628\u064a): offline Word / Excel / PowerPoint / PDF editor with Arabic RTL support and Arabic+English OCR (two builds: Win7/8 on Electron 22, Win10/11 on current Electron)",
   "main": "electron/main.js",
   "license": "MIT",

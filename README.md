@@ -1,5 +1,7 @@
 # Maktabi مكتبي
 
+**Version: 0.16.0-beta**
+
 **EN:** Offline all-in-one office suite: Word, Excel, PowerPoint and PDF editor with Arabic (RTL) first, plus Arabic+English OCR. One single HTML file, or a portable Windows EXE (Electron). No internet, no account.
 
 **AR:** برنامج مكتبي متكامل يعمل بدون إنترنت: معالج كلمات (Word) وجداول (Excel) وعروض (PowerPoint) ومحرر PDF، مع دعم كامل للعربية من اليمين لليسار والتعرف الضوئي على النص (عربي + إنجليزي).
@@ -12,7 +14,8 @@ Windows portable EXE: GitHub **Actions** artifact or **Releases** (tag `v*`). / 
 | | |
 |---|---|
 | ![Excel dark](docs/screenshots/excel-dark.png) | ![Excel](docs/screenshots/excel.png) |
-| ![Word](docs/screenshots/word.png) | ![PDF OCR](docs/screenshots/pdf-ocr.png) |
+| ![Word](docs/screenshots/word.png) | ![Word templates](docs/screenshots/word-templates.png) |
+| ![PowerPoint template](docs/screenshots/ppt-template.png) | ![PDF OCR](docs/screenshots/pdf-ocr.png) |
 | ![PDF form filling](docs/screenshots/pdf-form.png) | ![Excel on a small screen](docs/screenshots/excel-phone.png) |
 
 ## Build / البناء

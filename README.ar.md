@@ -2,7 +2,7 @@
 
 **العربية** | [English](README.md)
 
-**الإصدار: 0.21.0-beta**
+**الإصدار: 0.22.0-beta**
 
 برنامج مكتبي متكامل يعمل بدون إنترنت: معالج كلمات وجداول بيانات ومحرر عروض ومحرر PDF، مع دعم كامل للعربية من اليمين لليسار، والتعرف الضوئي على النص (عربي + إنجليزي). يأتي كملف HTML واحد أو كبرنامج EXE محمول لويندوز (Electron). بدون حساب وبدون اتصال. مجاني ومفتوح المصدر (رخصة MIT).
 
@@ -12,6 +12,8 @@
 |---|---|
 | ![قوالب Word](docs/screenshots/word-1-templates.png) مكتبة القوالب | ![قوالب Excel](docs/screenshots/excel-1-templates.png) مكتبة القوالب |
 | ![تقرير](docs/screenshots/word-2-arabic-report.png) قالب تقرير بالعربية | ![ميزانية](docs/screenshots/excel-2-budget.png) ميزانية شهرية بالمعادلات |
+| ![تعليقات وأسماء](docs/screenshots/excel-4-comments-names.png) تعليق على A1 ونطاق مسمّى | ![فارز](docs/screenshots/powerpoint-4-slide-sorter.png) فارز الشرائح |
+| ![الرئيسية](docs/screenshots/powerpoint-5-master-format.png) تنسيق الشريحة الرئيسية على كل الشرائح | ![علامات](docs/screenshots/pdf-4-outline-bookmarks.png) لوحة علامات PDF |
 | ![ترقيم](docs/screenshots/word-4-pagination-shapes.png) صفحات حقيقية، حدود، علامة مائية، رأس وتذييل، شكل | ![أشكال](docs/screenshots/word-5-shapes-dialog.png) نافذة الأشكال |
 | ![docx](docs/screenshots/word-3-docx-header-footer.png) ملف docx مع رأس وتذييل | ![xlsx](docs/screenshots/excel-3-xlsx-file.png) فتح ملف xlsx |
 
@@ -70,3 +72,10 @@ MIT لكود مكتبي. راجع `LICENSE` و`NOTICE.md` للمكتبات ال�
 
 
 **حدود الإصدار 0.21:** الفقرة الطويلة جداً لا تُقسم بين صفحتين؛ العلامة المائية ولون الصفحة لا يُحفظان في docx (حدود الصفحة تُحفظ)؛ مع عمودين أو أكثر تُرسم أدلة الصفحات فقط.
+
+
+## الجديد في 0.22
+- Excel: تعليقات الخلايا والنطاقات المسمّاة (تُحفظ في xlsx وتُقرأ منه).
+- PowerPoint: فارز الشرائح، وتنسيق الشريحة الرئيسية (الخلفية، لون العناوين، الخطوط).
+- PDF: لوحة العلامات المرجعية وإضافة علامة للصفحة الحالية.
+- الحدود: لا تحرير لأشكال الشريحة الرئيسية؛ التعليقات نصية بلا نقاشات؛ لم يُختبر في Office الحقيقي.

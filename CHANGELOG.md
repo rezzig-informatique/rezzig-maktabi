@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.22.0-beta
+Excel: cell comments (red corner, hover text, saved to and read from xlsx) and named ranges (defined names usable in formulas, saved to and read from xlsx). PowerPoint: slide sorter view (drag to reorder, double-click to open, delete) and slide master formatting (background, title colour, title and body fonts, applied to every slide and shown on screen). PDF: bookmarks panel (reads the outline, click to jump) and "add bookmark here" that appends to the existing outline without flattening it. Limits: master formatting changes the master only (layouts that override colours keep them); comments are plain text notes, no threads; named ranges are workbook-wide only; no master shape editing yet.
+
 ## 0.21.0-beta
 Word: real on-screen pagination (white page sheets with gaps, blocks pushed to the next page instead of cutting through, headings kept with the next block, page-break blocks respected, header/footer/page number per page, status-bar page count). New "Page look" dialog: watermark text, page border (also exported to docx), page colour. New Shapes dialog (12 shapes with fill, outline and text, inserted as PNG). Limits: a very long single paragraph is not split across pages; watermark and page colour are not exported to docx; with 2+ columns the page guides are drawn without block pushing.
 

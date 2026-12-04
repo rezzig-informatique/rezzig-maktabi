@@ -2,7 +2,7 @@
 
 [العربية](README.ar.md) | **English**
 
-**Version: 0.21.0-beta**
+**Version: 0.22.0-beta**
 
 Offline all-in-one office suite: a Word processor, a spreadsheet, a presentation editor and a PDF editor, with Arabic (right-to-left) first and Arabic+English OCR. It is one single HTML file, or a portable Windows EXE (Electron). No internet, no account. Free and open source (MIT).
 
@@ -12,6 +12,8 @@ Offline all-in-one office suite: a Word processor, a spreadsheet, a presentation
 |---|---|
 | ![Word templates](docs/screenshots/word-1-templates.png) Template library | ![Excel templates](docs/screenshots/excel-1-templates.png) Template library |
 | ![Word report](docs/screenshots/word-2-arabic-report.png) Arabic report template | ![Excel budget](docs/screenshots/excel-2-budget.png) Monthly budget with formulas |
+| ![Excel comments and names](docs/screenshots/excel-4-comments-names.png) Comment on A1 and a named range | ![Slide sorter](docs/screenshots/powerpoint-4-slide-sorter.png) Slide sorter |
+| ![Master formatting](docs/screenshots/powerpoint-5-master-format.png) Master formatting applied to all slides | ![PDF bookmarks](docs/screenshots/pdf-4-outline-bookmarks.png) PDF bookmarks panel |
 | ![Word pagination](docs/screenshots/word-4-pagination-shapes.png) Pages, border, watermark, header/footer, shape | ![Shapes dialog](docs/screenshots/word-5-shapes-dialog.png) Shapes dialog |
 | ![Word docx](docs/screenshots/word-3-docx-header-footer.png) A .docx file with header and footer | ![Excel xlsx](docs/screenshots/excel-3-xlsx-file.png) Opening an .xlsx file |
 
@@ -67,3 +69,10 @@ Targets Windows 7 SP1, 8, 10 and 11 (x64). Code is transpiled with `esbuild --ta
 
 ## Licence
 MIT for Maktabi code. See `LICENSE` and `NOTICE.md` for third-party libraries and fonts with their licences.
+
+
+## New in 0.22
+- Excel: cell comments and named ranges (saved in xlsx).
+- PowerPoint: slide sorter, master formatting (background, title colour, fonts).
+- PDF: bookmarks panel and add-bookmark.
+- Limits: no master shape editing; comments are plain notes without threads; not tested in real Office.

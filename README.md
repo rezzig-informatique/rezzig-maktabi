@@ -22,6 +22,15 @@ Needs Node 20+ and Python 3.
 - **PowerPoint:** open/edit/save pptx, shapes, pictures, tables, transitions, themes, slideshow.
 - **PDF:** view, edit text (cover and rewrite), annotate, sign (image), pages tools, merge/split, watermark, forms, true redaction, compress, password-protected files (user types the password), **OCR Arabic+English** (Tesseract.js, offline).
 
+## Two EXEs per release / نسختان
+- `Maktabi-<ver>-win10-11-x64.exe`: current Electron 33, for Windows 10/11.
+- `Maktabi-<ver>-win7-x64.exe`: Electron 22.3.27 (Chromium 108), for Windows 7 SP1 / 8 / 8.1 (also runs on 10/11).
+Both are portable (no install). The app code is identical; no Node APIs are used in the page, so no change was needed for the newer Electron.
+
+## Windows compatibility / التوافق
+Targets Windows 7 SP1, 8, 10 and 11 (x64). The EXE uses **Electron 22.3.x** (Chromium 108), the last Electron line that runs on Windows 7/8. Code is transpiled with `esbuild --target=chrome108` and uses the legacy pdf.js build. Honest limits: Windows 7 needs SP1 (and the platform update/KB for modern TLS is irrelevant since the app is offline); Chromium 108 is old and receives no security patches, so only open files you trust; not tested on a real Windows 7 machine. The single HTML file also works in any Chrome 108+ browser.
+يعمل على Windows 7 (SP1) و8 و10 و11 بنسخة Electron 22 (كروميوم 108). المتصفح قديم وبدون تحديثات أمنية، افتح ملفات موثوقة فقط. لم يُختبر على Windows 7 حقيقي.
+
 ## Honest limits / حدود صادقة
 - Not a clone of Microsoft Office. Not tested in real Word/PowerPoint yet; tested with LibreOffice, python-docx, openpyxl, python-pptx.
 - No password cracking or bypass. Encrypted PDFs open only with the password typed by the user. Owner-password edit restrictions: not supported yet.
@@ -34,3 +43,7 @@ Needs Node 20+ and Python 3.
 
 ## Licence
 MIT for Maktabi code, see `LICENSE` and `NOTICE.md`.
+
+
+## Local exe build
+Set `TARGET_SUFFIX` (e.g. `win10-11` or `win7`) before `npm run dist` / `npm run dist:win7` (it names the exe).

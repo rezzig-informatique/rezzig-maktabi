@@ -33,7 +33,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "electron": "^33.0.0",
+    "electron": "22.3.27",
     "electron-builder": "^25.0.0",
     "esbuild": "^0.28.2",
     "puppeteer-core": "^26.0.0"

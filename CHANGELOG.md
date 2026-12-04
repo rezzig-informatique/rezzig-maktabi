@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.23.0-beta
+Word: ruler (cm ticks, draggable margin markers) and equation insert (text syntax: x^2, a_1, (a+b)/c, sqrt(x), greek names; shown as styled HTML). PDF: remove all images from the current page (real removal from the content stream, text is kept). Limits: equations are not Office math objects and export to docx as plain text; the ruler sets one margin for all four sides; PDF image removal is per page, not per picture.
+
 ## 0.22.0-beta
 Excel: cell comments (red corner, hover text, saved to and read from xlsx) and named ranges (defined names usable in formulas, saved to and read from xlsx). PowerPoint: slide sorter view (drag to reorder, double-click to open, delete) and slide master formatting (background, title colour, title and body fonts, applied to every slide and shown on screen). PDF: bookmarks panel (reads the outline, click to jump) and "add bookmark here" that appends to the existing outline without flattening it. Limits: master formatting changes the master only (layouts that override colours keep them); comments are plain text notes, no threads; named ranges are workbook-wide only; no master shape editing yet.
 

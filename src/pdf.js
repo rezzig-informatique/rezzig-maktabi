@@ -1,5 +1,5 @@
 import { PDFDocument, degrees, rgb, StandardFonts } from 'pdf-lib';
-import * as pdfjs from 'pdfjs-dist/build/pdf.min.mjs';
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.min.mjs';
 import workerText from '../src_worker.txt';
 import JSZip from 'jszip';
 import { ocrRun } from './ocr.js';

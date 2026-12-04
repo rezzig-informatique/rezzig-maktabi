@@ -1,0 +1,5 @@
+b=open('bundle.js',encoding='utf8').read().replace('</script','<\\/script')
+f=open('fonts.css').read()
+t=open('template.html',encoding='utf8').read()
+t=t.replace('/*FONTS*/',f).replace('/*APP*/',b)
+open('maktabi.html','w',encoding='utf8').write(t)

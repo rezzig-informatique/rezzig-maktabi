@@ -1,0 +1,49 @@
+{
+  "name": "maktabi",
+  "productName": "Maktabi",
+  "version": "0.5.0",
+  "description": "Maktabi (مكتبي): offline Word / Excel / PowerPoint / PDF editor with Arabic RTL support and Arabic+English OCR",
+  "main": "electron/main.js",
+  "license": "MIT",
+  "author": "REZZIG INFORMATIQUE",
+  "scripts": {
+    "build:web": "bash build.sh",
+    "start": "bash build.sh && electron .",
+    "dist": "bash build.sh && electron-builder --win portable --x64 --publish never",
+    "test": "node tests/xt2.mjs"
+  },
+  "dependencies": {
+    "@fontsource/almarai": "^5.3.0",
+    "@fontsource/amiri": "^5.3.0",
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/lateef": "^5.3.0",
+    "@fontsource/noto-kufi-arabic": "^5.3.0",
+    "@fontsource/noto-naskh-arabic": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/tajawal": "^5.3.0",
+    "@tesseract.js-data/ara": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "html-docx-js-typescript": "^0.1.5",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^6.1.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0"
+  },
+  "build": {
+    "appId": "dz.rezzig.maktabi",
+    "productName": "Maktabi",
+    "files": ["electron/**", "dist/maktabi.html", "licenses/**", "NOTICE.md", "LICENSE"],
+    "directories": { "output": "dist-electron" },
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "Maktabi-${version}-portable.exe" }
+  }
+}

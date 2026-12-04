@@ -7,6 +7,14 @@
 ## Download / التحميل
 Windows portable EXE: GitHub **Actions** artifact or **Releases** (tag `v*`). / ملف EXE محمول من تبويب Actions أو Releases.
 
+## Screenshots / لقطات
+
+| | |
+|---|---|
+| ![Excel dark](docs/screenshots/excel-dark.png) | ![Excel](docs/screenshots/excel.png) |
+| ![Word](docs/screenshots/word.png) | ![PDF OCR](docs/screenshots/pdf-ocr.png) |
+| ![PDF form filling](docs/screenshots/pdf-form.png) | ![Excel on a small screen](docs/screenshots/excel-phone.png) |
+
 ## Build / البناء
 ```bash
 npm install
@@ -47,3 +55,9 @@ MIT for Maktabi code, see `LICENSE` and `NOTICE.md`.
 
 ## Local exe build
 Set `TARGET_SUFFIX` (e.g. `win10-11` or `win7`) before `npm run dist` / `npm run dist:win7` (it names the exe).
+
+## v0.7 additions / إضافات v0.7
+- Excel: undo/redo, freeze panes, ~45 more functions, conditional formatting, data validation, filter, fill handle/series, charts saved inside .xlsx.
+- PowerPoint: per-word formatting, speaker notes, entrance animations, presenter view, tables, themes, transitions.
+- PDF: OCR (Arabic+English, offline) with a searchable invisible text layer; form filling (Arabic text in form fields appears with unconnected letters, a known limit).
+- Not done: pivot tables, native pptx charts, slide-master editing, owner-password edit restrictions, cryptographic signatures. Not tested on real Windows/Word/PowerPoint.

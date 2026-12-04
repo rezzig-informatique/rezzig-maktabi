@@ -25,9 +25,18 @@ jobs:
         if: matrix.target == 'win7'
         env: { TARGET_SUFFIX: win7 }
         run: npm run dist:win7
+      - name: Checksums
+        run: cd dist-electron && sha256sum *.exe | tee SHA256SUMS-${{ matrix.target }}.txt
       - uses: actions/upload-artifact@v4
-        with: { name: Maktabi-${{ matrix.target }}, path: dist-electron/*.exe }
+        with:
+          name: Maktabi-${{ matrix.target }}
+          path: |
+            dist-electron/*.exe
+            dist-electron/SHA256SUMS-*.txt
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
-        with: { files: dist-electron/*.exe }
+        with:
+          files: |
+            dist-electron/*.exe
+            dist-electron/SHA256SUMS-*.txt

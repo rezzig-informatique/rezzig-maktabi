@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:760}); p.on('pageerror',e=>console.log('pageerr',String(e).slice(0,300))); p.on('console',m=>{if(m.type()==='error')console.log('c:',m.text().slice(0,200))});
+await p.goto('file://'+process.cwd()+'/dist/maktabi.html'); await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>document.querySelector('.apptab[data-a=excel]').click());
+const FX=JSON.parse(fs.readFileSync('fx/fx.json','utf8'));
+await p.evaluate(async F=>{ const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)); await window.__xl.load(u8(F.xlsx).buffer); const X=window.__xl; X.setIn(4,0,'المجموع'); X.setIn(4,1,'=SUM(B2:B3)'); X.setIn(4,2,'=SUM(C2:C3)*1.19'); X.setIn(5,0,'=IF(B5>10,"كبير","صغير")'); X.setIn(5,1,'=AVERAGE(C2:C3)/0'); X.setIn(6,2,'=ROUND(C5/3,2)'); },FX);
+await p.click('td[data-r="0"][data-c="0"]'); await p.keyboard.down('Shift'); await p.click('td[data-r="0"][data-c="3"]'); await p.keyboard.up('Shift');
+await p.evaluate(()=>{ const bs=document.querySelectorAll('#ribbon-excel .rbtn'); bs[3].click(); const ci=document.querySelector('#ribbon-excel .colorbtn input'); ci.value='#ffe699'; ci.dispatchEvent(new Event('change')); });
+await new Promise(r=>setTimeout(r,300));
+const vals=await p.evaluate(()=>[[1,1],[1,3],[4,1],[4,2],[5,0],[5,1],[6,2]].map(([r,c])=>r+','+c+'='+window.__xl.disp(r,c)));
+console.log(vals.join(' | '));
+const data=await p.evaluate(async()=>{ const bl=await window.__xl.save(); return Array.from(new Uint8Array(await bl.arrayBuffer())); }); fs.writeFileSync('/tmp/o.xlsx',Buffer.from(data));
+await p.screenshot({path:'/downloads/m2-excel.png'}); await b.close();

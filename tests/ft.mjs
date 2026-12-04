@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:760}); p.on('pageerror',e=>console.log('pageerr',String(e).slice(0,300))); p.on('console',m=>{if(m.type()==='error')console.log('c:',m.text().slice(0,200))});
+await p.goto('file://'+process.cwd()+'/dist/maktabi.html'); await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>document.querySelector('.apptab[data-a=pdf]').click());
+const FX=JSON.parse(fs.readFileSync('fx/fx.json','utf8'));
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+await p.evaluate(async F=>{ await window.__pdf.setBytes(Uint8Array.from(atob(F.pdf),c=>c.charCodeAt(0))); },FX); await w(1500);
+await p.evaluate(async()=>{ const P=window.__pdf; await P.placeText(150,300,'مرحبا بكم في مكتبي\nBonjour le monde',{size:22}); await P.edit(0,'تم تعديل النص الأصلي'); });
+await w(500);
+await p.evaluate(async()=>{ await window.__pdf.search('page'); }); await w(800);
+await p.screenshot({path:'/downloads/m2-pdf.png'});
+const data=await p.evaluate(()=>Array.from(window.__pdf.getBytes())); fs.writeFileSync('/tmp/o.pdf',Buffer.from(data)); await b.close();

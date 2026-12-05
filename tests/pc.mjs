@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:800}); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('file://'+process.cwd()+'/maktabi.html'); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(700);
+await p.evaluate(()=>document.querySelector('.apptab[data-a=ppt]').click()); await w(500);
+await p.evaluate(async()=>{ const P=window.__ppt; await P.newDeck(); await P.newSlideX('Title and Content'); await P.newSlideX('Title and Content'); await P.fillSlide(0,['Slide A','one']); await P.fillSlide(1,['Slide B','two']); await P.fillSlide(2,['Slide C','three']); }); await w(600);
+await p.evaluate(()=>{window.__ppt.sorter()}); await w(900);
+const order=()=>p.evaluate(()=>[...document.querySelectorAll('#thumbs .thumb')].length);
+console.log('slides',await order());
+console.log('m1'); await p.evaluate(()=>{window.__ppt.moveTo(0,2)}); await w(600); console.log('m2');
+await p.evaluate(()=>{ document.querySelector('#sorter')?.remove(); window.__ppt.sorter(); }); await w(900); console.log('s2');
+await p.screenshot({path:'/tmp/ppt-sorter.png'});
+await p.evaluate(()=>document.querySelector('#sorter').remove());
+await p.evaluate(()=>{window.__ppt.masterFmt()}); await w(300); console.log('mf');
+await p.evaluate(()=>{ f0.value='#fff2cc'; f1.value='#c00000'; f2.value='Cairo'; f4.value='1'; }); await p.click('#ok'); await w(900);
+await p.screenshot({path:'/tmp/ppt-master.png'});
+const data=await p.evaluate(async()=>{ const bl=await window.__ppt.save(); return Array.from(new Uint8Array(await bl.arrayBuffer())); }); fs.writeFileSync('/tmp/m.pptx',Buffer.from(data));
+console.log(errs); await b.close();

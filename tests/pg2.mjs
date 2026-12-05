@@ -1,0 +1,7 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs'; import JSZip from 'jszip';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:900}); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('file://'+process.cwd()+'/maktabi.html'); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(700);
+const r=await p.evaluate(async()=>{ const W=window.__word,ed=document.getElementById('editor'); let h=''; for(let i=0;i<6;i++){ h+='<h2>Section '+i+'</h2>'; for(let j=0;j<4;j++) h+='<p>'+'Lorem ipsum dolor sit amet consectetur. '.repeat(8)+'</p>'; if(i==1) h+='<div style="page-break-after:always"></div>'; } W.setHtml(h); Object.assign(W.state,{wm:'DRAFT',border:true,bg:'#fffbe6',header:'H',pageNum:true}); W.drawGuides(); await new Promise(r=>setTimeout(r,400)); const pb=ed.querySelector('div[style*="page-break"]'); const nx=pb&&pb.nextElementSibling; const u=1145; const bytes=await W.save(); return {sheets:document.querySelectorAll('.sheet').length,pbPage:pb&&Math.floor(pb.offsetTop/u),nextPage:nx&&Math.floor(nx.offsetTop/u),len:bytes.byteLength||bytes.size}; });
+console.log(r,errs); await p.screenshot({path:'/tmp/pg3.png'});
+await p.evaluate(()=>{window.__word.state.cols=2; window.__word.drawGuides();}); await w(300); console.log('cols2 sheets',await p.evaluate(()=>document.querySelectorAll('.sheet').length)); await b.close();

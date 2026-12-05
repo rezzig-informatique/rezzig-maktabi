@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:760}); p.on('pageerror',e=>console.log('pageerr',String(e).slice(0,300))); p.on('console',m=>{if(m.type()==='error')console.log('c:',m.text().slice(0,200))});
+await p.goto('file://'+process.cwd()+'/maktabi.html'); await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>document.querySelector('.apptab[data-a=ppt]').click());
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+await p.evaluate(async()=>{ const P=window.__ppt; await P.newDeck(); P.setNotes('ملاحظة المتحدث: رحّب بالحضور\nSecond line'); P.selectSp(1); P.setAnim('fade'); }); await w(400);
+const data=await p.evaluate(async()=>{ const bl=await window.__ppt.save(); return Array.from(new Uint8Array(await bl.arrayBuffer())); }); fs.writeFileSync('/tmp/o6.pptx',Buffer.from(data));
+await p.evaluate(async d=>{ await window.__ppt.load(Uint8Array.from(d).buffer,'x'); },data); await w(500);
+console.log('reload',JSON.stringify(await p.evaluate(()=>window.__ppt.slideInfo())));
+await p.evaluate(()=>window.__ppt.presenter()); await w(800); await p.screenshot({path:'/downloads/m5-ppt-presenter.png'}); await b.close();

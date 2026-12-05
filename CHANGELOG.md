@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.0-beta
+PowerPoint: master and layout decorative shapes (non-placeholder text boxes, shapes, lines) are now drawn under every slide when opening real pptx files (before, they were not shown). New "نص ثابت للكل" button adds fixed text (company name, copyright) to the master. Word: "مربع نص" inserts a shaded, bordered text box (a one-cell table, so it exports to docx). Limits: pictures placed on masters or layouts are not drawn; the Word text box is inline, not floating.
+
 ## 0.23.0-beta
 Word: ruler (cm ticks, draggable margin markers) and equation insert (text syntax: x^2, a_1, (a+b)/c, sqrt(x), greek names; shown as styled HTML). PDF: remove all images from the current page (real removal from the content stream, text is kept). Limits: equations are not Office math objects and export to docx as plain text; the ruler sets one margin for all four sides; PDF image removal is per page, not per picture.
 

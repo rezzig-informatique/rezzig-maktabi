@@ -1,0 +1,1 @@
+{ "appId": "dz.rezzig.maktabi", "appName": "Maktabi", "webDir": "apk-web", "server": { "androidScheme": "https" }, "android": { "allowMixedContent": false } }

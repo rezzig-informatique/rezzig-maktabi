@@ -2,7 +2,7 @@
 
 [العربية](README.ar.md) | **English**
 
-**Version: 0.23.0-beta**
+**Version: 0.24.0-beta**
 
 Offline all-in-one office suite: a Word processor, a spreadsheet, a presentation editor and a PDF editor, with Arabic (right-to-left) first and Arabic+English OCR. It is one single HTML file, or a portable Windows EXE (Electron). No internet, no account. Free and open source (MIT).
 
@@ -15,6 +15,7 @@ Offline all-in-one office suite: a Word processor, a spreadsheet, a presentation
 | ![Excel comments and names](docs/screenshots/excel-4-comments-names.png) Comment on A1 and a named range | ![Slide sorter](docs/screenshots/powerpoint-4-slide-sorter.png) Slide sorter |
 | ![Master formatting](docs/screenshots/powerpoint-5-master-format.png) Master formatting applied to all slides | ![PDF bookmarks](docs/screenshots/pdf-4-outline-bookmarks.png) PDF bookmarks panel |
 | ![Ruler and equations](docs/screenshots/word-6-ruler-equations.png) Ruler and equations | ![PDF remove images](docs/screenshots/pdf-5-remove-images.png) Remove page images (before / after) |
+| ![Master text](docs/screenshots/powerpoint-6-master-text.png) Fixed text from the master on slides | ![Word text box](docs/screenshots/word-7-text-box.png) Word text box |
 | ![Word pagination](docs/screenshots/word-4-pagination-shapes.png) Pages, border, watermark, header/footer, shape | ![Shapes dialog](docs/screenshots/word-5-shapes-dialog.png) Shapes dialog |
 | ![Word docx](docs/screenshots/word-3-docx-header-footer.png) A .docx file with header and footer | ![Excel xlsx](docs/screenshots/excel-3-xlsx-file.png) Opening an .xlsx file |
 
@@ -83,3 +84,9 @@ MIT for Maktabi code. See `LICENSE` and `NOTICE.md` for third-party libraries an
 - Word: ruler with draggable margins; equations.
 - PDF: remove images from the current page.
 - Limits: equations are not Office math objects; ruler margin is symmetric.
+
+
+## New in 0.24
+- PowerPoint: master/layout shapes now render; fixed master text.
+- Word: text box.
+- Limits: master pictures not drawn; text box is inline.

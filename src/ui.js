@@ -49,3 +49,9 @@ document.addEventListener('click',e=>{ const d=document.getElementById('aboutdlg
  let tm=null;
  window.addEventListener('load',()=>setTimeout(()=>{ try{ const s=localStorage.getItem('mk_word_auto'); const ed=document.getElementById('editor'); if(s&&s.length>40&&ed&&ed.innerText.includes('مرحبا بك في مكتبي')&&ed.innerText.trim().length<200&&s.replace(/<[^>]*>/g,'').trim().length>10&&confirm('استعادة آخر عمل غير محفوظ في Word؟')) ed.innerHTML=s; }catch(e){} },900));
  document.addEventListener('input',e=>{ if(!e.target||e.target.id!=='editor') return; clearTimeout(tm); tm=setTimeout(()=>{ try{ localStorage.setItem('mk_word_auto',e.target.innerHTML); }catch(x){} },1500); }); })();
+
+export function printHtml(node,pageCss){ let st=document.getElementById('printroot-css'); if(!st){ st=document.createElement('style'); st.id='printroot-css'; document.head.appendChild(st); }
+  st.textContent='@page{'+(pageCss||'size:A4')+'}@media screen{#printroot{display:none}}@media print{body.printroot-on,body.printroot-on #printroot{background:#fff!important}body.printroot-on>*:not(#printroot){display:none!important}body.printroot-on #printroot{display:block!important;position:static}}';
+  let r=document.getElementById('printroot'); if(r) r.remove(); r=document.createElement('div'); r.id='printroot'; r.appendChild(node); document.body.appendChild(r); document.body.classList.add('printroot-on');
+  const done=()=>{ document.body.classList.remove('printroot-on'); r.remove(); window.removeEventListener('afterprint',done); };
+  if(window.__noPrint) return; window.addEventListener('afterprint',done); window.print(); }

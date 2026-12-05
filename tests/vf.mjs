@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const f=process.argv[2]; const tmp='/tmp/vf-'+Date.now()+'.html'; fs.copyFileSync(f,tmp);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,120))); p.on('console',m=>{if(m.type()==='error')errs.push('c:'+m.text().slice(0,120))});
+await p.goto('file://'+tmp); await new Promise(r=>setTimeout(r,900));
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+const res={};
+await p.evaluate(()=>document.querySelector('.apptab[data-a=excel]').click()); await w(200);
+res.xl=await p.evaluate(()=>{ try{ window.__xl.setIn(0,0,'5'); window.__xl.setIn(0,1,'=A1*2'); return window.__xl.disp(0,1); }catch(e){ return 'ERR '+e; } });
+await p.evaluate(()=>document.querySelector('.apptab[data-a=ppt]').click()); await w(200);
+res.ppt=await p.evaluate(async()=>{ try{ await window.__ppt.newDeck(); const bl=await window.__ppt.save(); return bl.size; }catch(e){ return 'ERR '+e; } });
+await p.evaluate(()=>document.querySelector('.apptab[data-a=word]').click()); await w(300);
+res.word=await p.evaluate(()=>{ const e=document.querySelector('#page, .page, [contenteditable=true]'); return e?'editor present':'no editor'; });
+res.tabs=await p.evaluate(()=>[...document.querySelectorAll('.apptab')].length);
+console.log(f.split('/').pop(), JSON.stringify(res), 'errors:',errs.length, errs.slice(0,3).join(' | ')); await b.close();

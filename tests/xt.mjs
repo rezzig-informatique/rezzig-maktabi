@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core'; import fs from 'fs';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
 const p=await b.newPage(); await p.setViewport({width:1280,height:760}); p.on('pageerror',e=>console.log('pageerr',String(e).slice(0,300))); p.on('console',m=>{if(m.type()==='error')console.log('c:',m.text().slice(0,200))});
-await p.goto('file://'+process.cwd()+'/dist/maktabi.html'); await new Promise(r=>setTimeout(r,600));
+await p.goto('file://'+process.cwd()+'/maktabi.html'); await new Promise(r=>setTimeout(r,600));
 await p.evaluate(()=>document.querySelector('.apptab[data-a=excel]').click());
 const FX=JSON.parse(fs.readFileSync('fx/fx.json','utf8'));
 await p.evaluate(async F=>{ const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)); await window.__xl.load(u8(F.xlsx).buffer); const X=window.__xl; X.setIn(4,0,'المجموع'); X.setIn(4,1,'=SUM(B2:B3)'); X.setIn(4,2,'=SUM(C2:C3)*1.19'); X.setIn(5,0,'=IF(B5>10,"كبير","صغير")'); X.setIn(5,1,'=AVERAGE(C2:C3)/0'); X.setIn(6,2,'=ROUND(C5/3,2)'); },FX);

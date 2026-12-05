@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
 const p=await b.newPage(); await p.setViewport({width:1280,height:760}); p.on('pageerror',e=>console.log('pageerr',String(e).slice(0,300)));
-await p.goto('file://'+process.cwd()+'/dist/maktabi.html'); await new Promise(r=>setTimeout(r,600));
+await p.goto('file://'+process.cwd()+'/maktabi.html'); await new Promise(r=>setTimeout(r,600));
 await p.evaluate(()=>document.querySelector('.apptab[data-a=excel]').click());
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 await p.evaluate(()=>{ const X=window.__xl; X.setIn(0,0,'الاسم'); X.setIn(0,1,'القيمة'); for(let i=1;i<40;i++){ X.setIn(i,0,'item'+i); X.setIn(i,1,String(i*3)); }

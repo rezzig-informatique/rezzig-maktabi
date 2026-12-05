@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:760}); p.on('pageerror',e=>console.log('pageerr',String(e).slice(0,300))); p.on('console',m=>{if(m.type()==='error')console.log('c:',m.text().slice(0,200))});
+await p.goto('file://'+process.cwd()+'/maktabi.html'); await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>document.querySelector('.apptab[data-a=excel]').click());
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+await p.evaluate(()=>{ const X=window.__xl; X.setIn(0,0,'الشهر'); X.setIn(0,1,'المبيعات'); X.setIn(0,2,'الحالة');
+ const m=['يناير','فبراير','مارس','أفريل','ماي','جوان']; const v=[120,80,200,150,60,300]; m.forEach((t,i)=>{ X.setIn(i+1,0,t); X.setIn(i+1,1,String(v[i])); });
+ X.setIn(1,3,'1'); X.setIn(2,3,'2'); X.fillExt({r0:1,c0:3,r1:2,c1:3},{r0:1,c0:3,r1:6,c1:3},'down');
+ X.addCF({r0:1,c0:1,r1:6,c1:1},{op:'gt',v1:'100',v2:'',fill:'#c6efce',col:'#006100'});
+ X.addCF({r0:1,c0:1,r1:6,c1:1},{op:'lt',v1:'100',v2:'',fill:'#ffc7ce',col:'#9c0006'});
+ X.addDV({r0:1,c0:2,r1:6,c1:2},{type:'list',items:['مدفوع','غير مدفوع']});
+ X.addChart({type:'bar',title:'المبيعات الشهرية',r0:1,c0:0,r1:6,c1:1,ar:0,ac:5});
+ X.freeze(1,0); X.filter(1,'gt','70'); });
+await w(500);
+console.log('fill D:',await p.evaluate(()=>[1,2,3,4,5,6].map(r=>window.__xl.disp(r,3)).join(',')),'dvOK',await p.evaluate(()=>[window.__xl.dvCheck(1,2,'مدفوع'),window.__xl.dvCheck(1,2,'x')]));
+await p.screenshot({path:'/downloads/m5-excel.png'});
+const data=await p.evaluate(async()=>{ const bl=await window.__xl.save(); return Array.from(new Uint8Array(await bl.arrayBuffer())); }); fs.writeFileSync('/tmp/o5.xlsx',Buffer.from(data));
+// roundtrip
+await p.evaluate(async d=>{ await window.__xl.load(Uint8Array.from(d).buffer); },data); await w(500);
+console.log('reload',await p.evaluate(()=>{ const s=window.__xl.sheets()[0]; return JSON.stringify({cf:(s.cf||[]).length,dv:(s.dv||[]).length,freeze:s.freeze,filter:s.filter,hidden:s.hidden}); }));
+await b.close();

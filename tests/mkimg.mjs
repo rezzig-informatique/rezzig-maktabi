@@ -1,0 +1,2 @@
+import { PDFDocument, StandardFonts } from 'pdf-lib'; import fs from 'fs';
+const d=await PDFDocument.create(); const p=d.addPage([400,300]); const f=await d.embedFont(StandardFonts.Helvetica); p.drawText('Keep this text',{x:40,y:250,size:20,font:f}); const im=await d.embedPng(fs.readFileSync('/tmp/ti.png')); p.drawImage(im,{x:80,y:80,width:240,height:144}); fs.writeFileSync('fx/img.pdf',await d.save());

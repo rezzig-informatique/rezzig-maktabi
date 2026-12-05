@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:800}); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('file://'+process.cwd()+'/maktabi.html'); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(700);
+await p.evaluate(()=>document.querySelector('.apptab[data-a=pdf]').click()); await w(400);
+const b64=fs.readFileSync('fx/t.pdf').toString('base64');
+await p.evaluate(async b64=>{ const u=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)); await window.__pdf.openF(new File([u],'t.pdf')); },b64); await w(1500);
+await p.evaluate(()=>{ window.__pdf.outlinePanel(); }); await w(500);
+await p.evaluate(()=>{ window.__pdf.addBookmark(); }); await w(400);
+await p.evaluate(()=>{ document.querySelector('#f0').value='الفصل الأول'; document.querySelector('#ok').click(); }); await w(2000);
+console.log(await p.evaluate(()=>document.querySelector('#pdfoutlist')?.innerText), errs);
+await p.screenshot({path:'/tmp/pdf-outline.png'}); await b.close();

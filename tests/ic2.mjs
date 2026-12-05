@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); await p.setViewport({width:1280,height:800}); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('file://'+process.cwd()+'/maktabi.html'); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(700);
+await p.evaluate(()=>document.querySelector('.apptab[data-a=pdf]').click()); await w(400);
+const b64=fs.readFileSync('fx/img.pdf').toString('base64');
+await p.evaluate(async b64=>{ const u=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)); await window.__pdf.openF(new File([u],'img.pdf')); },b64); await w(1500);
+await p.screenshot({path:'/tmp/pdf-img-before.png'});
+await p.evaluate(()=>{ window.__pdf.removePageImages(); }); await w(2500);
+await p.screenshot({path:'/tmp/pdf-img-after.png'});
+console.log(errs); await b.close();

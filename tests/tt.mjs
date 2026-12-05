@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new'});
+const p=await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,150)));
+await p.setViewport({width:412,height:800,isMobile:true,hasTouch:true,deviceScaleFactor:2});
+await p.goto('file://'+process.cwd()+'/maktabi.html'); await new Promise(r=>setTimeout(r,700));
+await p.tap('.apptab[data-a=excel]'); await new Promise(r=>setTimeout(r,300));
+await p.screenshot({path:'/downloads/m6-phone-excel.png'});
+const m=await p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,btn:Math.round(document.querySelector('.rbtn').getBoundingClientRect().height)}));
+await p.tap('.apptab[data-a=ppt]'); await new Promise(r=>setTimeout(r,300)); await p.screenshot({path:'/downloads/m6-phone-ppt.png'});
+console.log(JSON.stringify(m),errs);await b.close();
